@@ -1,0 +1,24 @@
+CyberShield RSA fix — December 10, 2026
+
+Root cause fixed:
+The RSA PEM keys were being copied into a single-line HTML input (id=key). Browsers remove newline characters from single-line inputs, corrupting the PEM boundaries and causing: “Not a valid PEM pre boundary”.
+
+Changes:
+- RSA operations now read the multiline RSA PUBLIC KEY or RSA PRIVATE KEY textarea directly, based on Encrypt/Decrypt mode.
+- Generated PEM keys remain in their multiline textareas and are no longer copied into the single-line key field.
+- The single-line key field is disabled while RSA is selected.
+- Added a cache-busting version to app.js so the browser loads the corrected script instead of a cached older copy.
+
+How to test:
+1. Extract this ZIP into a NEW folder (do not overwrite the old folder).
+2. Start CyberShield from the new folder using Start_CyberShield.bat or run.bat.
+3. Open Encryption Laboratory, choose RSA, and click Generate RSA keys.
+4. Choose Encrypt, enter a short message such as Hello CyberShield, then click Run transformation.
+5. Copy the complete RSA:... output. Choose Decrypt, paste the output, and click Run transformation.
+6. The original message should be restored.
+
+Important: RSA is intended for short demo messages in this lab. Keep the private key secret.
+
+V3 correction: fixed newline normalization in import_rsa_key. PEM lines are joined with real LF characters, and DER fallback removes actual whitespace.
+
+V4 IMPORTANT: The previous launcher could silently reuse an already-running old server on port 5000. V4 starts a distinct Flask server on port 5001 and opens http://127.0.0.1:5001 so the updated RSA code is actually loaded. app.py now has an explicit run entry point.

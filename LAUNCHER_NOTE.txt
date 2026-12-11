@@ -1,0 +1,1 @@
+One-click desktop launcher. AI functionality and Gemini configuration are intentionally excluded from this build.
